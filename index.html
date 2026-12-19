@@ -70,6 +70,20 @@
       transition: opacity 0.4s ease;
     }
 
+
+    /* Sound toggle, top-right corner */
+    .sound-corner {
+      position: fixed;
+      top: max(16px, env(safe-area-inset-top));
+      right: max(18px, env(safe-area-inset-right));
+      z-index: 6;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
     .brand-title {
       font-family: ui-serif, Georgia, "Times New Roman", serif;
       font-size: clamp(1.1rem, 2.2vw, 1.38rem);
@@ -319,6 +333,20 @@
     <div id="brandMeta" class="brand-meta">Midnight City · Shower</div>
   </header>
 
+  <button id="btnSound" class="dock-btn sound-corner" type="button" title="Toggle rain ambience & musical chimes (M)" aria-pressed="false">
+      <svg id="soundIconOff" viewBox="0 0 24 24">
+        <path d="M11 5L6 9H3v6h3l5 4V5z" />
+        <path d="M21 9l-6 6" />
+        <path d="M15 9l6 6" />
+      </svg>
+      <svg id="soundIconOn" viewBox="0 0 24 24" style="display:none">
+        <path d="M11 5L6 9H3v6h3l5 4V5z" />
+        <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+        <path d="M18.5 5.8a9 9 0 0 1 0 12.4" />
+      </svg>
+      <span class="btn-label-hide-xs" id="soundLabel">Sound</span>
+    </button>
+
   <div id="hintOverlay" class="hint-overlay" aria-hidden="true">
     <div class="hint-pill">
       <svg class="swipe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -369,21 +397,6 @@
       <span id="sceneLabel">Midnight</span>
     </button>
 
-    <div class="dock-sep" aria-hidden="true"></div>
-
-    <button id="btnSound" class="dock-btn" type="button" title="Toggle rain ambience & musical chimes (M)" aria-pressed="false">
-      <svg id="soundIconOff" viewBox="0 0 24 24">
-        <path d="M11 5L6 9H3v6h3l5 4V5z" />
-        <path d="M21 9l-6 6" />
-        <path d="M15 9l6 6" />
-      </svg>
-      <svg id="soundIconOn" viewBox="0 0 24 24" style="display:none">
-        <path d="M11 5L6 9H3v6h3l5 4V5z" />
-        <path d="M15.5 8.5a5 5 0 0 1 0 7" />
-        <path d="M18.5 5.8a9 9 0 0 1 0 12.4" />
-      </svg>
-      <span class="btn-label-hide-xs" id="soundLabel">Sound</span>
-    </button>
   </nav>
 
   <script>
